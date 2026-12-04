@@ -275,6 +275,7 @@ class nc_payment_system_unitpay extends nc_payment_system {
         ksort($params);
         unset($params['sign']);
         unset($params['signature']);
+        unset($params[PHP_INT_MAX]);
         array_push($params, $secretKey);
         array_unshift($params, $method);
         return hash('sha256', join('{up}', $params));
